@@ -4,6 +4,21 @@
 
 This project is a data engineering pipeline implemented on Amazon Web Services (AWS) for processing Spotify data. The pipeline involves loading CSV files containing information about artists, tracks, and albums into an S3 bucket, performing ETL (Extract, Transform, Load) using AWS Glue, storing the processed data as Parquet files, and finally querying and visualizing the data using Amazon Athena and Power BI.
 
+## Project Files
+
+### Code Files
+- **`glue_etl_script.py`**: AWS Glue ETL script that performs inner joins on artist, track, and album data, and saves the result as Parquet files.
+- **`athena_queries.sql`**: Sample SQL queries for Amazon Athena to analyze the processed data.
+- **`requirements.txt`**: Python dependencies (for reference; AWS Glue includes these libraries).
+
+### Data Files
+- **`albums.csv`**: Album and track information
+- **`artist.csv`**: Artist information
+- **`tracks.csv`**: Track popularity and metadata
+
+### Documentation
+- **`Readme.md`**: This file
+
 ## Components
 
 ### 1. Data Source
@@ -15,7 +30,7 @@ This project is a data engineering pipeline implemented on Amazon Web Services (
 - **Amazon S3 (Simple Storage Service)**: Used for storing the raw CSV files.
 
 - **AWS Glue**: Used for ETL operations.
-  - **ETL Script**: Performs inner joins on artist, track, and album data.
+  - **ETL Script**: `glue_etl_script.py` - Performs inner joins on artist, track, and album data.
   - **Target Data Format**: Parquet files.
   - **IAM Role**: Ensure that the Glue ETL job has appropriate permissions to access S3 and write data to S3.
 
@@ -34,7 +49,9 @@ This project is a data engineering pipeline implemented on Amazon Web Services (
 
 2. **AWS Glue ETL Job**:
    - Create an ETL job in AWS Glue.
-   - Write a script to perform inner joins on the artist, track, and album data.
+   - Upload the `glue_etl_script.py` file as your ETL script.
+   - Update the S3 bucket paths in the script (S3_INPUT_BUCKET and S3_OUTPUT_BUCKET variables).
+   - The script performs inner joins on the artist, track, and album data.
    - Save the transformed data as Parquet files in another S3 bucket.
    - Make sure to assign the appropriate IAM role to the Glue job.
 
@@ -44,7 +61,7 @@ This project is a data engineering pipeline implemented on Amazon Web Services (
 
 4. **Amazon Athena**:
    - Connect Amazon Athena to the S3 bucket where Parquet files are stored.
-   - Run SQL queries to analyze the data and gain insights.
+   - Run SQL queries from `athena_queries.sql` or create your own queries to analyze the data and gain insights.
 
 5. **Power BI Integration**:
    - Connect Power BI to Amazon Athena as a data source.
